@@ -1,0 +1,14 @@
+---
+description: Fivebees UI React and Tailwind component standards.
+globs: **/*.{ts,tsx,css}
+alwaysApply: false
+---
+
+# Component System
+
+- Build reusable React components with typed props and predictable data shapes.
+- Use semantic CSS variables and Tailwind utilities; do not hardcode customer brand colors.
+- Treat Figma hex values as design intent that maps to tokens, not final implementation.
+- Components must be responsive by default and work with light/dark token values.
+- Keep data fixtures outside components. Use fixtures and catalog examples to demonstrate behavior.
+- Prefer adapting existing local components before adding new abstractions.

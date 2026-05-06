@@ -1,0 +1,14 @@
+---
+description: Start every Fivebees UI task from concise project context.
+alwaysApply: true
+---
+
+# Project Context
+
+- Start with `docs/agent/context-map.md`; read linked files only when they are relevant to the task.
+- Prefer targeted searches over reading whole directories or long files.
+- Keep `fivebees-ui` brand-agnostic. Solver-specific layouts, copy, API adapters, and routes belong in `solver-dashboard`.
+- After meaningful changes, update the smallest relevant context map entry instead of rewriting broad docs.
+- Treat `docs/human` as handoff material and `docs/agent` as short operational maps for future agents.
+- For local dev servers, follow `.cursor/skills/local-dev/SKILL.md`.
+- For the current skills list, start from `docs/human/skills-toc.md` (human) or `docs/agent/skills-map.md` (agent).

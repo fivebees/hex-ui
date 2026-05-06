@@ -1,0 +1,14 @@
+---
+description: Documentation split for human and agent handoffs.
+globs: docs/**/*.md
+alwaysApply: false
+---
+
+# Docs Contract
+
+- Put readable narrative, product intent, and handoff explanations in `docs/human`.
+- Put terse maps, file indexes, and task-specific operating notes in `docs/agent`.
+- Keep agent docs short and link to exact files; avoid duplicating long explanations.
+- When adding a component, update `docs/agent/context-map.md` and any relevant source map.
+- When adding or renaming a skill (`.cursor/skills/` or `.agents/skills/`), update `docs/human/skills-toc.md` and `docs/agent/skills-map.md`.
+- Do not store secrets, private API tokens, or customer-specific credentials in docs.
