@@ -34,6 +34,14 @@ Chart/system colors from the ingest should map to `--chart-*` (and status tokens
 
 For role naming, elevation, motion, and accessibility expectations aligned with industry defaults, see `docs/reference/google-material-design-3.md`. Express those ideas through **this repo’s semantic tokens**, not by hardcoding Material palette exports.
 
+## Portal klienta
+
+Osobna paleta, nie wymiana `honey` ani `solver`. Zmienne siedzą na `.portal` i `.portal[data-mode=light]`: `--bg`, `--fg`, `--accent`, `--raised`, `--sub`, `--ctl`, `--div`, `--danger`.
+
+Jasny: offwhite `#fdfcf9`, offblack `#232526`, akcent róż `#db1a7a`. Ciemny: te same dwa neutrale odwrócone, akcent limonka `#d8e710`. Akcent się nie neguje. Mały tekst w akcencie siedzi na `--bg` (róż na offwhite ma 4.61:1). Na `--raised` róż ma 4.15:1, więc tam akcent jest tylko w liczbie od 22 px.
+
+Źródło wartości: `src/tokens/portal.ts`. Katalog: `/portal`.
+
 ## Rule
 
 Components consume tokens; catalog controls palette switching.
