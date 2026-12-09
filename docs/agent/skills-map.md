@@ -9,6 +9,7 @@ Short index for agents. Prefer reading the single skill you need rather than all
 - `component-source-assessment`: `.cursor/skills/component-source-assessment/SKILL.md`
 - `theme-tokenization`: `.cursor/skills/theme-tokenization/SKILL.md`
 - `local-dev`: `.cursor/skills/local-dev/SKILL.md`
+- `portal-klienta`: `.cursor/skills/portal-klienta/SKILL.md`
 
 ## Companion repo
 

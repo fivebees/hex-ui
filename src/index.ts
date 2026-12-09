@@ -6,3 +6,7 @@ export { ScenarioTable } from "./components/ScenarioTable";
 export type { ScenarioRow, ScenarioTableProps } from "./components/ScenarioTable";
 export { themePalettes } from "./tokens/palettes";
 export type { ThemePalette } from "./tokens/palettes";
+export { portalPalette, portalCssVars } from "./tokens/portal";
+export type { PortalMode } from "./tokens/portal";
+export { PortalCatalog } from "./portal/PortalCatalog";
+export type { PortalClient, PortalMaterial, PortalRole, PortalView, ScheduleRow } from "./portal/types";

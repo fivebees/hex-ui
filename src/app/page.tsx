@@ -27,6 +27,11 @@ export default function Home() {
   return (
     <main className="min-h-screen bg-[var(--background)] p-6 text-[var(--foreground)]" style={themeStyle}>
       <div className="mx-auto flex max-w-7xl flex-col gap-8">
+        <p className="text-sm">
+          <a className="underline" href="/portal?view=klienci&role=admin&mode=light">
+            Portal klienta Hive
+          </a>
+        </p>
         <header className="rounded-[2rem] bg-[var(--surface)] p-6 shadow-sm md:p-8">
           <p className="text-sm font-semibold uppercase tracking-[0.2em] text-[var(--primary)]">
             Hex UI
