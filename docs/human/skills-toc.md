@@ -10,6 +10,7 @@ This page is the human-facing index for Cursor project skills in `fivebees-ui`.
 - [component-source-assessment](#component-source-assessment)
 - [theme-tokenization](#theme-tokenization)
 - [local-dev](#local-dev)
+- [portal-klienta](#portal-klienta)
 
 ## All skills
 
@@ -20,6 +21,7 @@ This page is the human-facing index for Cursor project skills in `fivebees-ui`.
 | `component-source-assessment` | `.cursor/skills/component-source-assessment/SKILL.md` | Decide whether local or external libraries can cover a component before building from scratch. |
 | `theme-tokenization` | `.cursor/skills/theme-tokenization/SKILL.md` | Map visual colors into semantic tokens and customer palettes safely. |
 | `local-dev` | `.cursor/skills/local-dev/SKILL.md` | Start catalog + dashboard dev servers and refresh local `@fivebees/ui` when needed. |
+| `portal-klienta` | `.cursor/skills/portal-klienta/SKILL.md` | Compose Hive client-portal views from portal tokens and classes. |
 
 ## Companion repo
 
@@ -70,6 +72,13 @@ Cursor note: Impeccable’s upstream docs mention **Cursor Nightly** + enabling 
 - **When to use**: starting local dev servers, validating catalog + dashboard together, refreshing local `@fivebees/ui`.
 - **Skill file**: `.cursor/skills/local-dev/SKILL.md`
 - **Primary outputs**: running dev servers on fixed ports and a refreshed dashboard dependency when needed.
+
+## portal-klienta
+
+- **Skill slug**: `portal-klienta`
+- **When to use**: a Hive client-portal view (client list, tiles, document, timeline).
+- **Skill file**: `.cursor/skills/portal-klienta/SKILL.md`
+- **Primary outputs**: a view on `.portal` tokens. Catalog route `/portal`.
 
 ## Maintenance rule
 
