@@ -1,0 +1,53 @@
+/* Honey. Kolory 1:1 z src/tokens/palettes.ts (main). Drugi motyw kryterium portalu.
+   --font-sans jest tylko na .theme-honey, żeby nie nadpisać tokenu fontu Tailwinda na :root. */
+
+:root,
+.theme-honey {
+  color-scheme: light;
+  --raw-paper: #fbfaf7;
+  --raw-ink: #17130a;
+  --raw-surface: #ffffff;
+  --raw-surface-strong: #f4efe3;
+  --raw-muted: #eee7d8;
+  --raw-muted-ink: #6f6553;
+  --raw-gold: #d69200;
+  --raw-gold-ink: #1f1600;
+  --raw-teal: #335c67;
+  --raw-teal-ink: #f6fbfc;
+  --raw-success: #2f855a;
+  --raw-warning: #d97706;
+  --raw-danger: #dc2626;
+  --raw-chart-4: #7c3aed;
+
+  --bg: var(--raw-paper);
+  --fg: var(--raw-ink);
+  --accent: var(--raw-teal);
+  --raised: var(--raw-surface);
+  --sub: var(--raw-muted);
+  --ctl: var(--raw-muted-ink);
+  --div: var(--raw-muted);
+  --danger: var(--raw-danger);
+  --radius-base: 1.5rem;
+  --tile-border: var(--fg);
+
+  --background: var(--raw-paper);
+  --foreground: var(--raw-ink);
+  --surface: var(--raw-surface);
+  --surface-strong: var(--raw-surface-strong);
+  --muted: var(--raw-muted);
+  --muted-foreground: var(--raw-muted-ink);
+  --primary: var(--raw-gold);
+  --primary-foreground: var(--raw-gold-ink);
+  --accent-foreground: var(--raw-teal-ink);
+  --success: var(--raw-success);
+  --warning: var(--raw-warning);
+  --chart-1: var(--raw-gold);
+  --chart-2: var(--raw-teal);
+  --chart-3: var(--raw-success);
+  --chart-4: var(--raw-chart-4);
+  --chart-5: var(--raw-danger);
+}
+
+.theme-honey {
+  --font-sans: var(--font-geist-sans), Arial, Helvetica, sans-serif;
+}

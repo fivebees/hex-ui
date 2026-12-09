@@ -6,6 +6,8 @@ Start here for `hex-ui` work. Read only the linked file that matches the task.
 
 - `src/components`: reusable brand-agnostic React components.
 - `src/tokens`: theme palettes, token names, and brand mapping helpers.
+- `src/themes`: `fivebees`, `honey`, and `solver` CSS. Package entries are listed in `package.json` `exports`.
+- `src/portal`: client portal catalog. Brand name and logo come in through props.
 - `src/fixtures`: dummy data for component examples and Solver-like demos.
 - `src/catalog`: component catalog metadata and examples.
 - `src/app/page.tsx`: showcase and theme playground route for `hex.fivebees.pl`.
@@ -33,6 +35,7 @@ Start here for `hex-ui` work. Read only the linked file that matches the task.
 
 - Component sourcing: `docs/agent/component-sources.md`.
 - Theme contract: `docs/agent/theme-map.md`.
+- Version pin plan: `docs/human/v0.2.0-pin.md`.
 - Solver brand baseline: `docs/reference/solver-brand-guidelines.md`.
 - Material Design 3 reference: `docs/reference/google-material-design-3.md`.
 - Local launch and validation: `docs/agent/local-dev-map.md`.

@@ -23,6 +23,14 @@ Validate:
 npm run check
 ```
 
+## Package 0.2.0
+
+Library build: `npm run pack` (`vp pack`, config in `vite.config.ts`). Showcase build stays `npm run build`.
+
+Publish to GitHub Packages runs only on a `v*` tag (`.github/workflows/publish.yml`). Do not tag or publish from a feature branch.
+
+Consumer pin: `docs/human/v0.2.0-pin.md`.
+
 ## Product role
 
 Hex UI is the source for generalized components. Client-specific views should start in the client project, prove their shape, and only then be extracted here as brand-agnostic components.

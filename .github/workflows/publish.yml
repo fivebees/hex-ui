@@ -1,0 +1,38 @@
+name: Publish to GitHub Packages
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: read
+  packages: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22.22.1"
+          registry-url: "https://npm.pkg.github.com"
+          scope: "@fivebees"
+
+      - name: Install
+        run: npm ci
+        env:
+          VP_GIT_HOOKS: "0"
+
+      - name: Pack library
+        run: npm run pack
+        env:
+          VP_GIT_HOOKS: "0"
+
+      - name: Publish
+        run: npm publish --access restricted
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          VP_GIT_HOOKS: "0"
