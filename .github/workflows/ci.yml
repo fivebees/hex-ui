@@ -1,0 +1,38 @@
+name: Build
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+      - "cursor/**"
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22.22.1"
+          cache: npm
+
+      - name: Install
+        run: npm ci
+        env:
+          VP_GIT_HOOKS: "0"
+
+      - name: Themes, lint, showcase
+        run: npm run check
+        env:
+          NEXT_TELEMETRY_DISABLED: "1"
+          VP_GIT_HOOKS: "0"
+
+      - name: Pack library
+        run: npm run pack
+        env:
+          VP_GIT_HOOKS: "0"

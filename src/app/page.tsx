@@ -27,6 +27,11 @@ export default function Home() {
   return (
     <main className="min-h-screen bg-[var(--background)] p-6 text-[var(--foreground)]" style={themeStyle}>
       <div className="mx-auto flex max-w-7xl flex-col gap-8">
+        <p className="text-sm">
+          <a className="underline" href="/portal?view=klienci&role=admin&mode=light&theme=fivebees">
+            Portal klienta
+          </a>
+        </p>
         <header className="rounded-[2rem] bg-[var(--surface)] p-6 shadow-sm md:p-8">
           <p className="text-sm font-semibold uppercase tracking-[0.2em] text-[var(--primary)]">
             Hex UI
@@ -121,6 +126,16 @@ export default function Home() {
                 </Button>
                 <Button variant="tag" tone="muted" trend="up" disabled>
                   Tagline
+                </Button>
+                <Button variant="tagline">Nagłówek pomocniczy</Button>
+                <Button variant="tag" trend="up">
+                  +12%
+                </Button>
+                <Button variant="tag" trend="down">
+                  −4%
+                </Button>
+                <Button variant="tag" trend="neutral">
+                  0,0%
                 </Button>
               </div>
             </div>

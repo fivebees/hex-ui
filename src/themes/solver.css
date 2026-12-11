@@ -1,0 +1,49 @@
+/* Solver. Wyłącznie wartości już zapisane w src/tokens/palettes.ts.
+   Bez nowych kolorów, krojów i promieni z brandbooka. */
+
+.theme-solver {
+  color-scheme: light;
+  --raw-paper: #f7f7f7;
+  --raw-ink: #040116;
+  --raw-background: #3f3f3f;
+  --raw-surface: #f7f7f7;
+  --raw-surface-strong: #565656;
+  --raw-muted: #b1b0b7;
+  --raw-muted-ink: #565656;
+  --raw-lime: #c4f913;
+  --raw-lime-ink: #040116;
+  --raw-purple: #3b07ed;
+  --raw-purple-ink: #f7f7f7;
+  --raw-success: #00aa30;
+  --raw-warning: #ca8a04;
+  --raw-danger: #ed1d4f;
+
+  --bg: var(--raw-background);
+  --fg: var(--raw-ink);
+  --accent: var(--raw-purple);
+  --raised: var(--raw-surface);
+  --sub: var(--raw-muted);
+  --ctl: var(--raw-muted-ink);
+  --div: var(--raw-surface-strong);
+  --danger: var(--raw-danger);
+  --radius-base: 1.5rem;
+  --font-sans: Arial, Helvetica, sans-serif;
+  --tile-border: var(--fg);
+
+  --background: var(--raw-background);
+  --foreground: var(--raw-ink);
+  --surface: var(--raw-surface);
+  --surface-strong: var(--raw-surface-strong);
+  --muted: var(--raw-muted);
+  --muted-foreground: var(--raw-muted-ink);
+  --primary: var(--raw-lime);
+  --primary-foreground: var(--raw-lime-ink);
+  --accent-foreground: var(--raw-purple-ink);
+  --success: var(--raw-success);
+  --warning: var(--raw-warning);
+  --chart-1: var(--raw-lime);
+  --chart-2: var(--raw-purple);
+  --chart-3: var(--raw-success);
+  --chart-4: var(--raw-danger);
+  --chart-5: var(--raw-surface-strong);
+}

@@ -6,13 +6,15 @@ export type ButtonVariant =
   | "hyperlink"
   | "tertiary"
   | "tag"
+  | "tagline"
   | "arrow-left"
   | "arrow-right";
 
 export type ButtonTone = "full" | "lime" | "purple" | "success" | "danger" | "muted";
 export type ButtonSize = "desktop" | "mobile";
 export type ButtonMotion = "none" | "emphasized";
-export type TagTrend = "up" | "down";
+/** Trend chips: colors are fixed (data), not theme tokens. */
+export type TagTrend = "up" | "down" | "neutral";
 
 type ButtonSharedProps = {
   children?: ReactNode;
@@ -68,12 +70,32 @@ const toneVars: Record<ButtonTone, { bg: string; fg: string; soft: string }> = {
   },
 };
 
+/** Solver/report data semantics — not palette-driven. */
+const tagTrendDataStyle: Record<TagTrend, { bg: string; border: string; fg: string }> = {
+  up: {
+    bg: "color-mix(in srgb, rgb(34 197 94) 16%, transparent)",
+    border: "rgb(22 163 74)",
+    fg: "rgb(21 128 61)",
+  },
+  down: {
+    bg: "color-mix(in srgb, rgb(239 68 68) 14%, transparent)",
+    border: "rgb(220 38 38)",
+    fg: "rgb(185 28 28)",
+  },
+  neutral: {
+    bg: "color-mix(in srgb, rgb(163 163 163) 22%, transparent)",
+    border: "rgb(163 163 163)",
+    fg: "rgb(82 82 82)",
+  },
+};
+
 const variantNodeIds: Record<ButtonVariant, string> = {
   primary: "175:3875",
   secondary: "175:3900",
   hyperlink: "175:3940",
   tertiary: "175:3924",
   tag: "175:43182",
+  tagline: "175:43182",
   "arrow-left": "606:412114",
   "arrow-right": "606:412102",
 };
@@ -86,8 +108,8 @@ function ArrowIcon({ direction = "right" }: { direction?: "right" | "left" | "up
   const rotation = {
     right: "",
     left: "rotate-180",
-    up: "-rotate-45",
-    down: "rotate-45",
+    up: "-rotate-90",
+    down: "rotate-90",
   }[direction];
 
   return (
@@ -99,6 +121,14 @@ function ArrowIcon({ direction = "right" }: { direction?: "right" | "left" | "up
     >
       <path d="M2.75 7h8.5" stroke="currentColor" strokeLinecap="round" strokeWidth="1.5" />
       <path d="m7.75 3.5 3.5 3.5-3.5 3.5" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.5" />
+    </svg>
+  );
+}
+
+function TrendFlatIcon() {
+  return (
+    <svg aria-hidden="true" className="size-[14px] shrink-0" fill="none" viewBox="0 0 14 14">
+      <path d="M2.5 7h9" stroke="currentColor" strokeLinecap="round" strokeWidth="1.5" />
     </svg>
   );
 }
@@ -118,9 +148,11 @@ export function Button({
   const colors = toneVars[tone];
   const isIconOnly = variant === "tertiary" || variant === "arrow-left" || variant === "arrow-right";
   const isTag = variant === "tag";
+  const isTagline = variant === "tagline";
   const isLink = variant === "hyperlink";
   const compact = size === "mobile";
-  const iconDirection = variant === "arrow-left" ? "left" : trend ?? "right";
+  const iconDirection = variant === "arrow-left" ? "left" : "right";
+  const tagData = isTag && trend ? tagTrendDataStyle[trend] : null;
   const iconSize = compact ? "size-7" : "size-8";
   const textSize = compact ? "text-xs" : "text-sm";
 
@@ -142,11 +174,27 @@ export function Button({
       };
     }
 
+    if (isTagline) {
+      return {
+        backgroundColor: "color-mix(in srgb, var(--foreground) 6%, transparent)",
+        borderColor: "color-mix(in srgb, var(--foreground) 14%, transparent)",
+        color: "var(--muted-foreground)",
+      };
+    }
+
+    if (isTag && tagData) {
+      return {
+        backgroundColor: tagData.bg,
+        borderColor: tagData.border,
+        color: tagData.fg,
+      };
+    }
+
     if (isTag) {
       return {
-        backgroundColor: trend ? colors.soft : motion === "emphasized" ? colors.bg : "var(--muted)",
-        borderColor: trend ? colors.bg : motion === "emphasized" ? colors.bg : "transparent",
-        color: trend ? colors.bg : motion === "emphasized" ? colors.fg : "var(--foreground)",
+        backgroundColor: motion === "emphasized" ? colors.bg : "var(--muted)",
+        borderColor: motion === "emphasized" ? colors.bg : "transparent",
+        color: motion === "emphasized" ? colors.fg : "var(--foreground)",
       };
     }
 
@@ -174,8 +222,10 @@ export function Button({
   const content = (
     <>
       {!isIconOnly ? <span className="relative z-10">{children}</span> : null}
-      {isTag && trend ? <ArrowIcon direction={iconDirection as "up" | "down"} /> : null}
-      {!isTag && !isLink && !isIconOnly ? (
+      {isTag && trend === "up" ? <ArrowIcon direction="up" /> : null}
+      {isTag && trend === "down" ? <ArrowIcon direction="down" /> : null}
+      {isTag && trend === "neutral" ? <TrendFlatIcon /> : null}
+      {!isTag && !isTagline && !isLink && !isIconOnly ? (
         <span
           className={cx(
             "relative z-10 flex shrink-0 items-center justify-center rounded-full transition-transform duration-300 ease-out",
@@ -202,9 +252,9 @@ export function Button({
   const classes = cx(
     sharedClasses,
     isIconOnly && cx("rounded-2xl", iconSize),
-    isTag && "gap-1.5 rounded-md border px-3 py-1.5",
+    (isTag || isTagline) && "gap-1.5 rounded-md border px-3 py-1.5",
     isLink && cx("gap-2 py-1.5", motion === "emphasized" && "hover:gap-3"),
-    !isTag && !isLink && !isIconOnly && cx("rounded-full border", compact ? "gap-2 py-1.5 pl-5 pr-2" : "gap-2.5 py-1.5 pl-6 pr-3", motion === "emphasized" && "hover:gap-4"),
+    !isTag && !isTagline && !isLink && !isIconOnly && cx("rounded-full border", compact ? "gap-2 py-1.5 pl-5 pr-2" : "gap-2.5 py-1.5 pl-6 pr-3", motion === "emphasized" && "hover:gap-4"),
     variant === "secondary" && "border",
   );
 
@@ -216,6 +266,7 @@ export function Button({
         data-figma-node-id={variantNodeIds[variant]}
         data-motion={motion}
         data-state={disabled ? "inactive" : "default"}
+        data-trend={tagData ? trend : undefined}
         data-variant={variant}
         href={disabled ? undefined : href}
         style={visualStyle}
@@ -232,6 +283,7 @@ export function Button({
       data-figma-node-id={variantNodeIds[variant]}
       data-motion={motion}
       data-state={disabled ? "inactive" : "default"}
+      data-trend={tagData ? trend : undefined}
       data-variant={variant}
       disabled={disabled}
       style={visualStyle}

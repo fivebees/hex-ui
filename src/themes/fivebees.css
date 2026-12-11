@@ -1,0 +1,63 @@
+/* Motyw Patrycji. Jasny i ciemny. Wartości z palety portalu na gałęzi cursor/portal-klienta.
+   Promień 0. Font: Funnel Display, gdy konsument poda --font-funnel. */
+
+.theme-fivebees {
+  color-scheme: light;
+  --raw-paper: #fdfcf9;
+  --raw-ink: #232526;
+  --raw-pink: #db1a7a;
+  --raw-lime: #d8e710;
+  --raw-raised-light: #f1f0ec;
+  --raw-raised-dark: #2c2e2e;
+  --raw-danger-light: #b3261e;
+  --raw-danger-dark: #ff7a6b;
+  --raw-sub-light: rgba(35, 37, 38, 0.14);
+  --raw-ctl-light: rgba(35, 37, 38, 0.55);
+  --raw-div-light: rgba(35, 37, 38, 0.28);
+  --raw-sub-dark: rgba(253, 252, 249, 0.16);
+  --raw-ctl-dark: rgba(253, 252, 249, 0.55);
+  --raw-div-dark: rgba(253, 252, 249, 0.3);
+
+  --bg: var(--raw-paper);
+  --fg: var(--raw-ink);
+  --accent: var(--raw-pink);
+  --raised: var(--raw-raised-light);
+  --sub: var(--raw-sub-light);
+  --ctl: var(--raw-ctl-light);
+  --div: var(--raw-div-light);
+  --danger: var(--raw-danger-light);
+  --radius-base: 0;
+  --font-sans: var(--font-funnel), "Funnel Display", system-ui, sans-serif;
+  --tile-border: var(--fg);
+
+  --background: var(--bg);
+  --foreground: var(--fg);
+  --surface: var(--raised);
+  --surface-strong: var(--raised);
+  --muted: var(--raised);
+  --muted-foreground: var(--ctl);
+  --primary: var(--accent);
+  --primary-foreground: var(--raw-ink);
+  --accent-foreground: var(--raw-paper);
+}
+
+.theme-fivebees[data-mode="dark"] {
+  color-scheme: dark;
+  --bg: var(--raw-ink);
+  --fg: var(--raw-paper);
+  --accent: var(--raw-lime);
+  --raised: var(--raw-raised-dark);
+  --sub: var(--raw-sub-dark);
+  --ctl: var(--raw-ctl-dark);
+  --div: var(--raw-div-dark);
+  --danger: var(--raw-danger-dark);
+  --primary: var(--accent);
+  --primary-foreground: var(--raw-ink);
+  --accent-foreground: var(--raw-ink);
+  --background: var(--bg);
+  --foreground: var(--fg);
+  --surface: var(--raised);
+  --surface-strong: var(--raised);
+  --muted: var(--raised);
+  --muted-foreground: var(--ctl);
+}
